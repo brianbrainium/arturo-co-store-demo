@@ -14,12 +14,26 @@
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css" />
+    <script>
+      (function setBaseHref() {
+        var path = window.location.pathname;
+        var baseHref = path;
+
+        if (/\/stores\/[^/]+\/?$/.test(path)) {
+          baseHref = path.replace(/\/stores\/[^/]+\/?$/, "/");
+        } else if (!path.endsWith("/")) {
+          baseHref = path.slice(0, path.lastIndexOf("/") + 1);
+        }
+
+        document.write('<base href="' + baseHref + '">');
+      }());
+    </script>
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body class="storefront-body">
     <header class="storefront-header">
       <div class="container storefront-header-shell">
-        <a class="brand" href="/" aria-label="Arturo Co home">
+        <a class="brand" href="index.html" aria-label="Arturo Co home">
           <span class="brand-mark">AC</span>
           <span class="brand-text">
             <strong>Arturo Co</strong>
@@ -30,7 +44,7 @@
         <nav class="storefront-nav" aria-label="Store preview navigation">
           <a href="#catalog">Catalog</a>
           <a href="#status">Store Status</a>
-          <a href="/">Back to Arturo Co</a>
+          <a href="index.html">Back to Arturo Co</a>
         </nav>
       </div>
     </header>
@@ -50,8 +64,8 @@
               This local storefront is served under the same root so you can test creation and publishing without switching hosts.
             </p>
             <div class="storefront-actions">
-              <a class="button button-primary" id="storefront-onboarding-link" href="/">Open onboarding</a>
-              <a class="button button-secondary storefront-secondary-link" href="/">Back to landing page</a>
+              <a class="button button-primary" id="storefront-onboarding-link" href="index.html">Open onboarding</a>
+              <a class="button button-secondary storefront-secondary-link" href="index.html">Back to landing page</a>
             </div>
           </div>
 
@@ -87,6 +101,6 @@
       </section>
     </main>
 
-    <script src="/storefront.js"></script>
+    <script src="storefront.js"></script>
   </body>
 </html>

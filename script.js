@@ -18,6 +18,8 @@ const DEFAULT_MODAL_HINT =
   "A draft WooCommerce store will be provisioned instantly under /stores/{slug}/ and opened in the onboarding wizard.";
 const FILE_MODE_HINT =
   "This provisioning flow needs the Arturo Co local server. Run `powershell -ExecutionPolicy Bypass -File .\\server\\Start-ArturoCoServer.ps1` and open http://127.0.0.1:8787.";
+const GITHUB_PAGES_HINT =
+  "GitHub Pages is running the static demo. Create My Store will open a simulated onboarding flow in this browser instead of calling the live provisioning API.";
 
 if (menuToggle && header) {
   menuToggle.addEventListener("click", () => {
@@ -56,6 +58,40 @@ function isBrowserServedOverHttp() {
   return window.location.protocol === "http:" || window.location.protocol === "https:";
 }
 
+function isGitHubPagesMode() {
+  return window.location.hostname.endsWith("github.io");
+}
+
+function getBasePath() {
+  const path = window.location.pathname;
+
+  if (path.endsWith("/")) {
+    return path;
+  }
+
+  const lastSlashIndex = path.lastIndexOf("/");
+  return lastSlashIndex >= 0 ? path.slice(0, lastSlashIndex + 1) : "/";
+}
+
+function slugify(value) {
+  const normalized = value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+  return normalized || "store";
+}
+
+function buildDemoOnboardingUrl(email, storeName) {
+  const baseUrl = new URL(getBasePath(), window.location.origin);
+  const onboardingUrl = new URL("onboarding.html", baseUrl);
+  onboardingUrl.searchParams.set("demo", "1");
+  onboardingUrl.searchParams.set("email", email);
+  onboardingUrl.searchParams.set("storeName", storeName);
+  onboardingUrl.searchParams.set("slug", slugify(storeName));
+  return onboardingUrl.toString();
+}
+
 function setStoreModalStatus(message, tone = "info") {
   if (!storeModalStatus) {
     return;
@@ -76,9 +112,13 @@ function openStoreModal() {
   setStoreModalStatus("", "info");
 
   if (storeModalHint) {
-    storeModalHint.textContent = isBrowserServedOverHttp()
-      ? DEFAULT_MODAL_HINT
-      : FILE_MODE_HINT;
+    if (isGitHubPagesMode()) {
+      storeModalHint.textContent = GITHUB_PAGES_HINT;
+    } else {
+      storeModalHint.textContent = isBrowserServedOverHttp()
+        ? DEFAULT_MODAL_HINT
+        : FILE_MODE_HINT;
+    }
   }
 
   const emailInput = storeCreateForm.querySelector('input[name="email"]');
@@ -144,6 +184,18 @@ if (storeCreateForm && storeCreateSubmit) {
     setStoreModalStatus("Creating your draft store under the same local root and seeding catalog...", "info");
 
     try {
+      if (isGitHubPagesMode()) {
+        setStoreModalStatus(
+          "GitHub Pages static demo detected. Opening the simulated onboarding flow...",
+          "success"
+        );
+
+        window.setTimeout(() => {
+          window.location.assign(buildDemoOnboardingUrl(email, storeName));
+        }, 500);
+        return;
+      }
+
       const response = await fetch("/api/store-drafts", {
         method: "POST",
         headers: {

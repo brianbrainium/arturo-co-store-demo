@@ -35,6 +35,14 @@ powershell -ExecutionPolicy Bypass -File .\server\Start-ArturoCoServer.ps1 -Vali
 - Central store records are saved in `data/store-drafts.json`.
 - Onboarding progress and publish state are persisted through the API.
 
+## GitHub Pages
+
+- The marketing site can be published directly from the repository root with GitHub Pages.
+- GitHub Pages runs a static demo mode:
+  - `Create My Store` opens a simulated onboarding flow stored in browser local storage.
+  - `onboarding.html` and `storefront.html` work without the PowerShell API.
+  - Real-time provisioning still requires the local server or a real backend.
+
 ## Switching To Real WordPress Provisioning
 
 1. Copy `server/config.example.json` to a real config file.

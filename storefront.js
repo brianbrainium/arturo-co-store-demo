@@ -1,5 +1,7 @@
-const pathParts = window.location.pathname.split("/").filter(Boolean);
-const storeSlug = pathParts[1] || "";
+const params = new URLSearchParams(window.location.search);
+const storeSlug =
+  params.get("slug") ||
+  ((window.location.pathname.match(/\/stores\/([^/]+)\/?$/) || [])[1] ?? "");
 
 const storeName = document.querySelector("#storefront-store-name");
 const storeUrl = document.querySelector("#storefront-store-url");
@@ -12,6 +14,84 @@ const ownerLabel = document.querySelector("#storefront-owner");
 const siteUrlLabel = document.querySelector("#storefront-site-url");
 const statusMessage = document.querySelector("#storefront-status-message");
 const productGrid = document.querySelector("#storefront-product-grid");
+const DEMO_CATALOG = [
+  {
+    name: "Signature Tee",
+    category: "Apparel",
+    price: 28,
+    description: "A seeded Arturo Co t-shirt product for a newly provisioned storefront.",
+  },
+  {
+    name: "Studio Hoodie",
+    category: "Apparel",
+    price: 54,
+    description: "A seeded Arturo Co hoodie product for draft stores.",
+  },
+  {
+    name: "Community Mug",
+    category: "Accessories",
+    price: 18,
+    description: "A seeded Arturo Co accessory product.",
+  },
+];
+
+function isStaticDemoMode() {
+  return params.get("demo") === "1" || window.location.hostname.endsWith("github.io");
+}
+
+function getBasePath() {
+  const path = window.location.pathname;
+
+  if (/\/stores\/[^/]+\/?$/.test(path)) {
+    return path.replace(/\/stores\/[^/]+\/?$/, "/");
+  }
+
+  if (path.endsWith("/")) {
+    return path;
+  }
+
+  const lastSlashIndex = path.lastIndexOf("/");
+  return lastSlashIndex >= 0 ? path.slice(0, lastSlashIndex + 1) : "/";
+}
+
+function getDemoStorageKey(slug) {
+  return `arturo-co-demo-store:${slug}`;
+}
+
+function readDemoStore() {
+  if (!storeSlug) {
+    return null;
+  }
+
+  const raw = window.localStorage.getItem(getDemoStorageKey(storeSlug));
+
+  if (raw) {
+    try {
+      return JSON.parse(raw);
+    } catch (error) {
+      window.localStorage.removeItem(getDemoStorageKey(storeSlug));
+    }
+  }
+
+  const baseUrl = new URL(getBasePath(), window.location.origin);
+  const onboardingUrl = new URL("onboarding.html", baseUrl);
+  onboardingUrl.searchParams.set("demo", "1");
+  onboardingUrl.searchParams.set("slug", storeSlug);
+
+  return {
+    storeName: params.get("storeName") || "Arturo Co Demo Store",
+    siteSlug: storeSlug,
+    siteUrl: window.location.href,
+    onboardingUrl: onboardingUrl.toString(),
+    status: "ready_private",
+    ownerEmail: params.get("email") || "demo@arturoco.com",
+    catalog: DEMO_CATALOG,
+    store: {
+      isPrivate: true,
+      published: false,
+    },
+  };
+}
 
 function setStatusMessage(message, tone = "info") {
   if (!statusMessage) {
@@ -105,6 +185,19 @@ function renderStore(store) {
 async function loadStorefront() {
   if (!storeSlug) {
     setStatusMessage("Missing storefront slug in the local URL.", "error");
+    return;
+  }
+
+  if (isStaticDemoMode()) {
+    const demoStore = readDemoStore();
+
+    if (!demoStore) {
+      setStatusMessage("Unable to load the static storefront demo.", "error");
+      return;
+    }
+
+    renderStore(demoStore);
+    setStatusMessage("GitHub Pages static storefront demo ready.", "success");
     return;
   }
 
