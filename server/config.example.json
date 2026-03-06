@@ -1,0 +1,10 @@
+{
+  "DemoMode": true,
+  "PublicBaseUrl": "http://127.0.0.1:8787",
+  "PlatformBaseDomain": "arturoco.com",
+  "DataFile": "./data/store-drafts.json",
+  "WordPressProvisioningEndpoint": "https://network-admin.arturoco.internal/wp-json/arturo-provisioning/v1/provision-draft-store",
+  "WordPressSharedSecret": "replace-with-shared-secret",
+  "WordPressTimeoutSeconds": 30,
+  "StorePreviewDomainFormat": "{0}.arturoco.com"
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arturo Co Storefront</title>
+    <meta
+      name="description"
+      content="A generated Arturo Co storefront preview served under the same local root."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="storefront-body">
+    <header class="storefront-header">
+      <div class="container storefront-header-shell">
+        <a class="brand" href="/" aria-label="Arturo Co home">
+          <span class="brand-mark">AC</span>
+          <span class="brand-text">
+            <strong>Arturo Co</strong>
+            <span>Generated storefront preview</span>
+          </span>
+        </a>
+
+        <nav class="storefront-nav" aria-label="Store preview navigation">
+          <a href="#catalog">Catalog</a>
+          <a href="#status">Store Status</a>
+          <a href="/">Back to Arturo Co</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="storefront-hero">
+        <div class="container storefront-hero-shell">
+          <div class="storefront-hero-copy">
+            <p class="eyebrow">Generated Storefront</p>
+            <h1 id="storefront-store-name">Loading store...</h1>
+            <p class="storefront-subtitle" id="storefront-store-url">Preparing preview URL...</p>
+            <div class="storefront-badges">
+              <span class="storefront-badge" id="storefront-status-badge">Loading</span>
+              <span class="storefront-badge storefront-badge-soft" id="storefront-privacy-badge">Checking visibility</span>
+            </div>
+            <p class="storefront-lead" id="storefront-description">
+              This local storefront is served under the same root so you can test creation and publishing without switching hosts.
+            </p>
+            <div class="storefront-actions">
+              <a class="button button-primary" id="storefront-onboarding-link" href="/">Open onboarding</a>
+              <a class="button button-secondary storefront-secondary-link" href="/">Back to landing page</a>
+            </div>
+          </div>
+
+          <aside class="storefront-status-panel" id="status">
+            <p class="storefront-panel-label">Provisioning status</p>
+            <dl class="storefront-meta">
+              <div>
+                <dt>Slug</dt>
+                <dd id="storefront-slug">Pending</dd>
+              </div>
+              <div>
+                <dt>Owner</dt>
+                <dd id="storefront-owner">Pending</dd>
+              </div>
+              <div>
+                <dt>Site URL</dt>
+                <dd id="storefront-site-url">Pending</dd>
+              </div>
+            </dl>
+            <p class="storefront-status-message" id="storefront-status-message" aria-live="polite"></p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="storefront-products section" id="catalog">
+        <div class="container">
+          <div class="section-heading narrow">
+            <p class="eyebrow">Seed Catalog</p>
+            <h2 class="section-title left">Products included in the generated app</h2>
+          </div>
+          <div class="storefront-product-grid" id="storefront-product-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/storefront.js"></script>
+  </body>
+</html>

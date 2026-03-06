@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arturo Co Onboarding</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="onboarding-body">
+    <main class="onboarding-layout">
+      <aside class="onboarding-aside">
+        <a class="brand" href="./index.html" aria-label="Arturo Co home">
+          <span class="brand-mark">AC</span>
+          <span class="brand-text">
+            <strong>Arturo Co</strong>
+            <span>Merchant onboarding</span>
+          </span>
+        </a>
+
+        <div class="onboarding-aside-copy">
+          <p class="eyebrow">Draft Store</p>
+          <h1>Launch checklist</h1>
+          <p>
+            This preview flow models the post-provisioning wizard for a newly created
+            Arturo Co WooCommerce store.
+          </p>
+        </div>
+
+        <ol class="onboarding-step-list" id="onboarding-step-list"></ol>
+      </aside>
+
+      <section class="onboarding-main">
+        <header class="onboarding-header">
+          <div>
+            <p class="eyebrow">Provisioning Result</p>
+            <h2 id="onboarding-store-name">Loading your store...</h2>
+          </div>
+          <a class="button button-secondary onboarding-preview-link" id="onboarding-site-link" href="#" target="_blank" rel="noreferrer">
+            Preview Store
+          </a>
+        </header>
+
+        <div class="onboarding-card-grid">
+          <article class="onboarding-card">
+            <h3>Store identity</h3>
+            <dl class="onboarding-meta">
+              <div>
+                <dt>Store URL</dt>
+                <dd id="onboarding-site-url">-</dd>
+              </div>
+              <div>
+                <dt>Owner email</dt>
+                <dd id="onboarding-owner-email">-</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd id="onboarding-status">-</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="onboarding-card">
+            <h3>Current step</h3>
+            <p id="onboarding-current-step">Preparing onboarding...</p>
+            <div class="onboarding-actions">
+              <button class="button button-primary" type="button" id="advance-step-button">
+                Complete Step
+              </button>
+              <button class="button button-accent" type="button" id="publish-store-button">
+                Publish Store
+              </button>
+            </div>
+            <p class="onboarding-status-message" id="onboarding-status-message" aria-live="polite"></p>
+          </article>
+        </div>
+
+        <section class="onboarding-card onboarding-summary">
+          <h3>What Arturo Co provisioned for you</h3>
+          <ul class="modal-points">
+            <li>Private WooCommerce draft site</li>
+            <li>Template storefront and seeded catalog</li>
+            <li>Merchant admin account bootstrap</li>
+            <li>Launch gate until onboarding is complete</li>
+          </ul>
+        </section>
+      </section>
+    </main>
+
+    <script src="./onboarding.js"></script>
+  </body>
+</html>

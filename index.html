@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arturo Co</title>
+    <meta
+      name="description"
+      content="A static landing page for Arturo Co."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-shell">
+        <a class="brand" href="#top" aria-label="Arturo Co home">
+          <span class="brand-mark">AC</span>
+          <span class="brand-text">
+            <strong>Arturo Co</strong>
+            <span>Merch systems and branded storefronts</span>
+          </span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Toggle navigation"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="#benefits">Pricing</a>
+          <a href="#products">Catalog</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#services">Services</a>
+          <a href="#products">Products</a>
+          <a href="#connect">My account</a>
+        </nav>
+
+        <a class="button button-primary header-cta" href="#create-store" data-create-store-trigger>Create My Store</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">The #1 Place for</p>
+            <h1>Your Merch</h1>
+            <p class="hero-subtitle">All In One Branded Stores done for you</p>
+            <p class="hero-text">
+              No minimum order requirements or inventory.
+              <br />
+              No middle man. We are a direct apparel manufacturer.
+              <br />
+              Setup is always free.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button button-accent" href="#create-store" data-create-store-trigger>Create My Shop</a>
+              <a class="button button-secondary" href="#connect">Chat With Us</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="flip-section section">
+        <div class="container flip-grid">
+          <article class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front" style="background-image: url('./assets/flip-1.jpg')">
+                <h2>Have Your Own Branded Merch Store</h2>
+              </div>
+              <div class="flip-face flip-back" style="background-image: url('./assets/flip-1.jpg')">
+                <div class="flip-overlay">
+                  <h2>And you don't have to be a mega church to have one. Promise.</h2>
+                  <a class="button button-accent" href="#create-store" data-create-store-trigger>Create My Store</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front" style="background-image: url('./assets/flip-2.jpg')">
+                <h2>Made In USA. We Are A Direct Manufacturer And We Are Local</h2>
+              </div>
+              <div class="flip-face flip-back" style="background-image: url('./assets/flip-2.jpg')">
+                <div class="flip-overlay">
+                  <h2>And who wants to see them in a box at Goodwill...</h2>
+                  <a class="button button-accent" href="#create-store" data-create-store-trigger>Create My Store</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front" style="background-image: url('./assets/flip-3.jpg')">
+                <h2>No Middlemen And No Minimum Order Requirements</h2>
+              </div>
+              <div class="flip-face flip-back" style="background-image: url('./assets/flip-3.jpg')">
+                <div class="flip-overlay">
+                  <h2>Let's be honest. No one remembers who ordered what.</h2>
+                  <a class="button button-accent" href="#create-store" data-create-store-trigger>Create My Store</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="trusted section">
+        <div class="container">
+          <h2 class="section-title">
+            Proudly Serving And
+            <br />
+            Trusted By People From All Industries Worldwide
+          </h2>
+
+          <div class="logo-marquee" aria-label="Partner logos">
+            <div class="logo-track">
+              <img src="./assets/logoipsum-280.png" alt="Trusted brand 1" />
+              <img src="./assets/logoipsum-321.png" alt="Trusted brand 2" />
+              <img src="./assets/logoipsum-354.png" alt="Trusted brand 3" />
+              <img src="./assets/logoipsum-418.png" alt="Trusted brand 4" />
+              <img src="./assets/logoipsum-280.png" alt="" aria-hidden="true" />
+              <img src="./assets/logoipsum-321.png" alt="" aria-hidden="true" />
+              <img src="./assets/logoipsum-354.png" alt="" aria-hidden="true" />
+              <img src="./assets/logoipsum-418.png" alt="" aria-hidden="true" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section steps-section" id="how-it-works">
+        <div class="container">
+          <div class="steps-grid">
+            <article class="step-card">
+              <img src="./assets/step-1.png" alt="Step 1" />
+              <p class="step-label">Step 1</p>
+              <h3>Upload your Artwork</h3>
+              <p>Don't have a logo or design yet? One of our art team members would be happy to create one for you.</p>
+            </article>
+            <article class="step-card">
+              <img src="./assets/step-2.png" alt="Step 2" />
+              <p class="step-label">Step 2</p>
+              <h3>Product Placement</h3>
+              <p>Choose from hundreds of products and designs to fit your store. We buy the product inventory so that you won't have to.</p>
+            </article>
+            <article class="step-card">
+              <img src="./assets/step-3.png" alt="Step 3" />
+              <p class="step-label">Step 3</p>
+              <h3>Create!</h3>
+              <p>We use DTG, embroidery, digital print, and other state-of-the-art technology to keep the quality high.</p>
+            </article>
+            <article class="step-card">
+              <img src="./assets/step-4.png" alt="Step 4" />
+              <p class="step-label">Step 4</p>
+              <h3>End-to-End Transaction Management</h3>
+              <p>We take care of everything, from orders and payments to shipping, so you don't have to.</p>
+            </article>
+            <article class="step-card">
+              <img src="./assets/step-5.png" alt="Step 5" />
+              <p class="step-label">Step 5</p>
+              <h3>We Personally Deliver</h3>
+              <p>Our products are created and shipped in-house, eliminating third-party delays and keeping delivery fast.</p>
+            </article>
+            <article class="step-card">
+              <img src="./assets/step-6.png" alt="Step 6" />
+              <p class="step-label">Step 6</p>
+              <h3>Customer Service</h3>
+              <p>We take care of your customers with the same care and quality you expect for your own business.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section services-section" id="services">
+        <div class="container">
+          <div class="section-heading narrow">
+            <p class="eyebrow light">We take care of the merch.</p>
+            <h2 class="section-title left light">You Grow The Reach Of Your Church.</h2>
+          </div>
+
+          <div class="process-grid">
+            <article class="process-card">
+              <span>01</span>
+              <h3>You Upload Your Design</h3>
+              <p>Upload your church logo or a custom design that your church members and visitors actually want to wear.</p>
+            </article>
+            <article class="process-card">
+              <span>02</span>
+              <h3>You Share</h3>
+              <p>Choose from hundreds of products and designs to fit your ministry, then set your own prices.</p>
+            </article>
+            <article class="process-card">
+              <span>03</span>
+              <h3>We Handle Stock</h3>
+              <p>We buy the product inventory so you do not have to and all stock is housed by us.</p>
+            </article>
+            <article class="process-card">
+              <span>04</span>
+              <h3>We Print</h3>
+              <p>We use DTG, embroidery, digital print, and other modern methods to produce one item or a full run.</p>
+            </article>
+            <article class="process-card">
+              <span>05</span>
+              <h3>We Handle Transactions</h3>
+              <p>From orders and shipping to payments, we manage the transaction flow from start to finish.</p>
+            </article>
+            <article class="process-card">
+              <span>06</span>
+              <h3>We Deliver</h3>
+              <p>Shipping happens fast, typically within 10 days after orders have been fulfilled.</p>
+            </article>
+            <article class="process-card">
+              <span>07</span>
+              <h3>Customer Service</h3>
+              <p>We want your customers as happy as you are, so every order is backed by real support.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section brand-section" id="products">
+        <div class="container brand-grid">
+          <div class="brand-figure">
+            <img src="./assets/brand-figure.png" alt="Church brand illustration" />
+          </div>
+          <div class="brand-copy">
+            <p class="eyebrow">Your brand in your neighborhood</p>
+            <h2 class="section-title left">Without Inventory.</h2>
+            <p>
+              Launch a polished merch destination for your church without buying stock in advance, storing boxes, or managing fulfillment.
+            </p>
+            <a class="button button-accent" href="#create-store" data-create-store-trigger>Create My Shop</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section benefits-section" id="benefits">
+        <div class="container">
+          <div class="benefits-grid">
+            <article class="benefit-card">
+              <div class="benefit-icon"></div>
+              <h3>Zero Financial Risk</h3>
+              <p>Create your own merch store today without spending a cent. No overhead and no risk of losing money.</p>
+            </article>
+            <article class="benefit-card">
+              <div class="benefit-icon"></div>
+              <h3>No Stock Buying Or Storing</h3>
+              <p>Eliminate the need to buy stock or pack and ship boxes while you focus on your ministry.</p>
+            </article>
+            <article class="benefit-card">
+              <div class="benefit-icon"></div>
+              <h3>No Excess Inventory</h3>
+              <p>We print and fulfill all orders for you as they come in, with no minimums and no dead inventory.</p>
+            </article>
+            <article class="benefit-card">
+              <div class="benefit-icon"></div>
+              <h3>Zero Creative Limits</h3>
+              <p>Create freely, refine the product mix, and evolve the store without a large upfront commitment.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section testimonials-section">
+        <div class="container">
+          <div class="testimonial-grid">
+            <article class="testimonial-card">
+              <p>"We only have good things to say about Arturo Co and the process."</p>
+              <strong>Laura H.</strong>
+            </article>
+            <article class="testimonial-card">
+              <p>"I set up my merch store thru them and I'm so impressed. And everyone at church thinks I'm a genius."</p>
+              <strong>Arturo Co Customer</strong>
+            </article>
+            <article class="testimonial-card">
+              <p>"We love working with Arturo Co. It is perfect for what we needed."</p>
+              <strong>Beckie L.</strong>
+            </article>
+            <article class="testimonial-card">
+              <p>"Our Pastor has been wanting to sell merch forever. Arturo Co made this so easy."</p>
+              <strong>Sandy S.</strong>
+            </article>
+            <article class="testimonial-card">
+              <p>"The fact that Arturo Co handles everything so we don't have to is a load off my mind."</p>
+              <strong>Byron B.</strong>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section connect-section" id="connect">
+        <div class="container connect-grid">
+          <div class="connect-copy">
+            <p class="eyebrow">Let's Connect!</p>
+            <h2 class="section-title left">Still have questions or wondering if we're the right fit?</h2>
+            <p>
+              Meet us and find out how we can support your mission with real, dedicated people behind the scenes.
+            </p>
+
+            <form class="contact-form" id="contact-form">
+              <label>
+                <span>Name</span>
+                <input type="text" name="name" placeholder="Your name" required />
+              </label>
+              <label>
+                <span>Email</span>
+                <input type="email" name="email" placeholder="you@example.com" required />
+              </label>
+              <label>
+                <span>Organization</span>
+                <input type="text" name="organization" placeholder="Church or ministry" />
+              </label>
+              <label>
+                <span>Message</span>
+                <textarea name="message" rows="5" placeholder="Tell us what you need" required></textarea>
+              </label>
+              <button class="button button-accent form-button" type="submit">Send</button>
+              <p class="form-status" id="form-status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div class="connect-visual">
+            <img src="./assets/connect.jpg" alt="Team member on a call" />
+          </div>
+        </div>
+      </section>
+
+      <section class="section global-section">
+        <div class="container">
+          <div class="section-heading narrow center">
+            <p class="eyebrow">Equipping Ministries Worldwide</p>
+            <h2 class="section-title">Global Reach</h2>
+          </div>
+
+          <div class="global-grid">
+            <article class="global-card">
+              <h3>Global Reach</h3>
+              <p>Arturo Co is now fulfilling orders across the globe, from the US to Australia, the UK, the EU, and Canada.</p>
+            </article>
+            <article class="global-card">
+              <h3>Global Ministry</h3>
+              <p>Ministry is global. Now your merch can be too, with a fulfillment model that keeps your message moving.</p>
+            </article>
+            <article class="global-card">
+              <h3>Global Production</h3>
+              <p>Church-branded apparel and products are printed, shipped, and delivered wherever your ministry serves.</p>
+            </article>
+          </div>
+
+          <div class="map-card">
+            <img src="./assets/global-map.jpeg" alt="Global print locations map" />
+          </div>
+
+          <div class="center-actions">
+            <a class="button button-primary" href="#faq">Global Print Locations</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section faq-section" id="faq">
+        <div class="container">
+          <div class="section-heading narrow center">
+            <p class="eyebrow">Frequently Asked Questions</p>
+            <h2 class="section-title">Everything churches usually ask first</h2>
+          </div>
+
+          <div class="faq-grid">
+            <div class="faq-column">
+              <details class="faq-item">
+                <summary>Do I Get A Custom Store On The Free Plan?</summary>
+                <p>Yes, every plan has a custom store to match your brand and website design. You can upload your logo and designs directly on the dashboard.</p>
+              </details>
+              <details class="faq-item">
+                <summary>How Does Commission Work?</summary>
+                <p>Each sale can earn a commission for your church. Funds stay in your Arturo Co account until you withdraw by Stripe, PayPal, check, or gift card.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Who Handles Taxes?</summary>
+                <p>We do. Because your church never handles a transaction, all payment and processing goes through Arturo Co and taxes are handled for you.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Do You Ship Outside The US?</summary>
+                <p>Yes. They currently ship to Canada, the UK, Spain, Portugal, Australia, and more.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Do You Offer Design Help?</summary>
+                <p>Yes. Quick fixes and asset cleanup are available, and full design creation starts at $99.</p>
+              </details>
+            </div>
+
+            <div class="faq-column">
+              <details class="faq-item">
+                <summary>Can I Track Orders?</summary>
+                <p>Yes. Every order is updated from the start of fulfillment to shipped, so you can monitor order status and buyer information.</p>
+              </details>
+              <details class="faq-item">
+                <summary>What's The Catch? This Seems Too Good To Be True!</summary>
+                <p>There is no catch or hidden fee. The service is built specifically to help churches run a virtual store at little to no cost.</p>
+              </details>
+              <details class="faq-item">
+                <summary>How Do I Sell Items In My Church?</summary>
+                <p>Under the premium subscription, you can add items such as DVDs and CDs and use the system as a point of sale.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Does Our Store Get A Discount On Samples?</summary>
+                <p>Yes. Discounts are offered on your first round of samples, store display items, and even some bulk orders.</p>
+              </details>
+              <details class="faq-item">
+                <summary>Does It Cost Extra To Print Multiple Colors And Sides?</summary>
+                <p>You can print as many colors as you want on apparel at no extra cost. Printing more than one side adds roughly $5 to $6.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-shell">
+        <div>
+          <a class="brand brand-footer" href="#top" aria-label="Arturo Co home">
+            <span class="brand-mark">AC</span>
+            <span class="brand-text">
+              <strong>Arturo Co</strong>
+              <span>Merch systems and branded storefronts</span>
+            </span>
+          </a>
+          <p>All in one branded stores, provisioned in real time.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#how-it-works">How It Works</a>
+          <a href="#products">Products</a>
+          <a href="#connect">Contact</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal-shell" id="store-modal-shell" hidden>
+      <div class="modal-backdrop" data-close-store-modal></div>
+      <section
+        class="store-modal"
+        id="create-store-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="create-store-title"
+      >
+        <button class="modal-close" type="button" aria-label="Close" data-close-store-modal>
+          <span aria-hidden="true">×</span>
+        </button>
+
+        <div class="modal-copy">
+          <p class="eyebrow">Create My Store</p>
+          <h2 id="create-store-title">Provision your Arturo Co storefront in real time.</h2>
+          <p>
+            Enter your email and store name. Arturo Co will create a private WooCommerce draft store under the same local root, seed the template catalog,
+            and send you straight into setup.
+          </p>
+          <ul class="modal-points">
+            <li>Instant draft store at `/stores/your-slug/` for local testing</li>
+            <li>Private preview until you publish</li>
+            <li>Seed catalog and onboarding wizard included</li>
+          </ul>
+        </div>
+
+        <form class="store-create-form" id="store-create-form">
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" placeholder="you@example.com" required />
+          </label>
+          <label>
+            <span>Store Name</span>
+            <input type="text" name="storeName" placeholder="Grace Revival Merch" maxlength="80" required />
+          </label>
+
+          <button class="button button-primary modal-submit" type="submit" id="store-create-submit">
+            Create Draft Store
+          </button>
+
+          <p class="store-modal-status" id="store-modal-status" aria-live="polite"></p>
+          <p class="store-modal-hint" id="store-modal-hint">
+            Run this site through the Arturo Co local server to enable provisioning.
+          </p>
+        </form>
+      </section>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

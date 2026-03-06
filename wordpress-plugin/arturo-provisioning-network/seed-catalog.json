@@ -1,0 +1,22 @@
+{
+  "products": [
+    {
+      "name": "Signature Tee",
+      "category": "Apparel",
+      "price": 28,
+      "description": "A seeded Arturo Co t-shirt product for a newly provisioned storefront."
+    },
+    {
+      "name": "Studio Hoodie",
+      "category": "Apparel",
+      "price": 54,
+      "description": "A seeded Arturo Co hoodie product for draft stores."
+    },
+    {
+      "name": "Community Mug",
+      "category": "Accessories",
+      "price": 18,
+      "description": "A seeded Arturo Co accessory product."
+    }
+  ]
+}
